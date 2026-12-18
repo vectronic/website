@@ -1,7 +1,10 @@
 {{ define "main" }}
-    {{ .Store.Set "pages" (where (where .Site.Pages "Section" "posts") ".IsPage" true) }}
+    {{ if in (slice "taxonomy" "term") .Kind }}
+        {{ .Store.Set "taxonomyName" "tags" }}
+        {{ .Store.Set "taxonomy" .Site.Taxonomies.tags }}
+        {{ partial "sub-nav.html" . }}
+    {{ else }}
+        {{ .Store.Set "pages" (where (where .Site.Pages "Section" "posts") ".IsPage" true) }}
+    {{ end }}
     {{ partial "posts.html" . }}
 {{ end }}
-
-
-

@@ -1,6 +1,0 @@
-{{ define "main" }}
-    {{ .Store.Set "taxonomyName" "tags" }}
-    {{ .Store.Set "taxonomy" .Site.Taxonomies.tags }}
-    {{ partial "sub-nav.html" . }}
-    {{ partial "posts.html" . }}
-{{ end }}
