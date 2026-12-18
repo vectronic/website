@@ -11,7 +11,7 @@ tags:
 Presenting a set of template Rust, WASM and Deno projects [on GitHub](https://github.com/orgs/flowscripter/repositories?q=template)
 which make use of GitHub [Actions](https://github.com/flowscripter/.github/tree/v1/actions) and [Workflows](https://github.com/flowscripter/.github/tree/v1/workflow-templates) for continuous integration.
 
-I've [previously outlined](/posts/migrate-to-deno) my reasons for evaluating Rust and Deno. Using these technologies,
+I've [previously outlined](/posts/migrate-to-deno/) my reasons for evaluating Rust and Deno. Using these technologies,
 I am looking to achieve:
 
 * A scriptable high-level layer ([Deno REPL](https://deno.land/manual/tools/repl#read-eval-print-loop)) controlling a performant lower-level core (Rust).

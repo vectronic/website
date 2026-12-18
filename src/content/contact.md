@@ -1,4 +1,5 @@
 ---
-title: "Contact Form"
+title: "Contact"
+description: "Get in touch with vectronic."
 type: "contact"
 ---

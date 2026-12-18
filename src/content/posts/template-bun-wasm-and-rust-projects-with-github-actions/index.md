@@ -8,7 +8,7 @@ tags:
 
 ---
 
-Following on from a [previously outlined move to Deno](/posts/migrate-to-deno) I've now moved to [Bun](https://bun.com) 😅
+Following on from a [previously outlined move to Deno](/posts/migrate-to-deno/) I've now moved to [Bun](https://bun.com) 😅
 
 The main thing I moved **to** Deno for was a nice way to acheive:
 
@@ -34,7 +34,7 @@ https://github.com/flowscripter/dynamic-plugin-framework/blob/main/src/plugin_ma
 
 So we're good and I am still mostly sane!
 
-So, after previously presenting: "a set of template Deno, Rust and WASM projects on GitHub" in [this post](/posts/template-deno-wasm-and-rust-projects-with-github-actions-ci) I am now presenting:
+So, after previously presenting: "a set of template Deno, Rust and WASM projects on GitHub" in [this post](/posts/template-deno-wasm-and-rust-projects-with-github-actions-ci/) I am now presenting:
 
 "a set of [template Bun, Rust and WASM projects on GitHub](https://github.com/orgs/flowscripter/repositories?q=template)" together with GitHub [Actions](https://github.com/flowscripter/.github/tree/v1/actions), [Shared Workflows](https://github.com/flowscripter/.github/tree/v1/.github/workflows) and [Template Workflows](https://github.com/flowscripter/.github/tree/v1/workflow-templates) for continuous integration.
 

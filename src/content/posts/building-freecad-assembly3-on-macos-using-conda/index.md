@@ -10,7 +10,7 @@ tags:
 I have moved on from learning basic part design and scripting in FreeCAD and now want to tackle assemblies.
  
 Following on from my previous post, 
-[Building FreeCAD with 3DConnexion Support on macOS using Conda](/posts/building-freecad-with-3dconnexion-support-on-macos-using-conda),
+[Building FreeCAD with 3DConnexion Support on macOS using Conda](/posts/building-freecad-with-3dconnexion-support-on-macos-using-conda/),
 this post presents similar instructions for building the very promising
 [Assembly3 Workbench for FreeCAD](https://github.com/realthunder/FreeCAD_assembly3).
  

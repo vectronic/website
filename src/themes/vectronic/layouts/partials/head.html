@@ -1,63 +1,74 @@
 <head>
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
 
     <meta name="author" content="{{ .Site.Params.email }}">
 
-    {{ if .IsHome }}
-        <title>{{ .Site.Title }}</title>
-        <meta name="subject" content="{{ .Site.Title }}">
-        {{ with .Site.Params.description }}
-            <meta name="summary" content="{{ . }}">
-            <meta name="description" content="{{ . }}">
-        {{ end }}
+    {{ $title := .Site.Title }}
+    {{ if not .IsHome }}{{ $title = printf "%s | %s" .Title .Site.Title }}{{ end }}
+
+    {{ $description := .Site.Params.description }}
+    {{ with .Description }}
+        {{ $description = . }}
     {{ else }}
-        <title>{{ .Title }}</title>
-        <meta name="subject" content="{{ .Title }}">
-        {{ with .Summary }}
-            <meta name="summary" content="{{ . }}">
-            <meta name="description" content="{{ . }}">
+        {{ if .IsPage }}
+            {{ with .Summary }}{{ $description = . | plainify | htmlUnescape | replaceRE `\s+` " " | truncate 160 }}{{ end }}
+        {{ else if eq .Kind "term" }}
+            {{ $description = printf "%s posts from %s." .Title .Site.Title }}
+        {{ else if eq .Type "archive" }}
+            {{ $description = printf "%s: posts from %s." .Title .Site.Title }}
+        {{ else if eq .Kind "taxonomy" }}
+            {{ $description = printf "%s posts by tag." .Site.Title }}
+        {{ else if eq .Section "posts" }}
+            {{ $description = printf "All posts from %s." .Site.Title }}
         {{ end }}
     {{ end }}
-    {{ if not .Lastmod.IsZero }}<meta name="revised" content='{{ .Date.Format "Mon, 02 Jan 2006 15:04:05 -0700" | safeHTML }}'>{{ end }}
 
-    {{ if eq .Section "posts" }}
-        <meta property="og:site_name" content="{{ .Site.Title }}">
-        <meta property="og:title" content="{{ .Title }}">
-        <meta property="og:url" content="{{ .Permalink }}">
-        <meta property="og:description" content="{{ .Summary }}">
-        {{ with .Resources.ByType "image" }}
-            {{ range . }}
-                <meta property="og:image" content="{{ .Permalink }}">
-            {{ end }}
-        {{ end }}
+    {{ $canonical := .Params.canonical | default .Permalink }}
+
+    <title>{{ $title }}</title>
+    <meta name="subject" content="{{ $title }}">
+    <meta name="summary" content="{{ $description }}">
+    <meta name="description" content="{{ $description }}">
+    <link rel="canonical" href="{{ $canonical }}">
+    {{ with .Params.robots }}<meta name="robots" content="{{ . }}">{{ end }}
+    {{ if not .Lastmod.IsZero }}<meta name="revised" content='{{ .Lastmod.Format "2006-01-02T15:04:05-07:00" }}'>{{ end }}
+
+    {{ $isPost := and (eq .Section "posts") .IsPage }}
+    {{ $images := slice }}
+    {{ range .Resources.ByType "image" }}{{ $images = $images | append .Permalink }}{{ end }}
+    {{ if not $images }}{{ $images = slice "https://vectronic.io/assets/img/logo.png" }}{{ end }}
+
+    <meta property="og:site_name" content="{{ .Site.Title }}">
+    <meta property="og:title" content="{{ .Title }}">
+    <meta property="og:url" content="{{ $canonical }}">
+    <meta property="og:description" content="{{ $description }}">
+    {{ range $images }}
+        <meta property="og:image" content="{{ . }}">
+    {{ end }}
+    {{ if $isPost }}
         <meta property="og:type" content="article">
-        <meta property="article:published_time" content='{{ .Date.Format "Mon, 02 Jan 2006 15:04:05 -0700" | safeHTML }}'>
-        <meta property="article:modified_time" content='{{ .Lastmod.Format "Mon, 02 Jan 2006 15:04:05 -0700" | safeHTML }}'>
-        <meta property="article:author" content="{{ .Site.Params.email }}">
+        <meta property="article:published_time" content='{{ .Date.Format "2006-01-02T15:04:05-07:00" }}'>
+        <meta property="article:modified_time" content='{{ .Lastmod.Format "2006-01-02T15:04:05-07:00" }}'>
+        <meta property="article:author" content="https://vectronic.io/">
         {{ range .Params.tags }}
             <meta property="article:tag" content="{{ . }}">
         {{end}}
     {{ else }}
-        <meta property="og:site_name" content="{{ .Site.Title }}">
-        <meta property="og:title" content="{{ .Title }}">
-        <meta property="og:url" content="{{ .Permalink }}">
-        <meta property="og:description" content="{{ .Site.Params.description }}">
-        <meta property="og:image" content="https://vectronic.io/assets/img/logo.png">
         <meta property="og:type" content="website">
     {{ end }}
 
-    {{ if eq .Section "posts" }}
+    {{ if $isPost }}
         <script type="application/ld+json">
             {
-                "@context": "http://schema.org",
+                "@context": "https://schema.org",
                 "@type": "BreadcrumbList",
                 "itemListElement": [{
                     "@type": "ListItem",
                     "position": 1,
                     "item": {
-                        "@id": "https://vectronic.io/posts",
+                        "@id": "https://vectronic.io/posts/",
                         "name": "Posts"
                     }
                 },
@@ -66,65 +77,58 @@
                     "position": 2,
                     "item": {
                         "@id": "{{ .Permalink }}",
-                        "name": "{{ truncate 30 .Title }}"{{ range first 1 ( .Resources.ByType "image" ) }},
-                        "image": "{{ .Permalink }}"{{ end }}
+                        "name": "{{ .Title }}"
                     }
                 }]
             }
         </script>
         <script type="application/ld+json">
             {
-                "@context": "http://schema.org",
-                "@type": "NewsArticle",
+                "@context": "https://schema.org",
+                "@type": "BlogPosting",
                 "headline": "{{ .Title }}",
-                "author": "{{ .Site.Params.email }}",
-                "datePublished": "{{ .Date.Format "Mon, 02 Jan 2006 15:04:05 -0700" | safeHTML }}",
-                "dateModified": "{{ .Lastmod.Format "Mon, 02 Jan 2006 15:04:05 -0700" | safeHTML }}",
+                "description": "{{ $description }}",
+                "author": {
+                    "@type": "Person",
+                    "name": "vectronic",
+                    "url": "https://vectronic.io/"
+                },
+                "datePublished": "{{ .Date.Format "2006-01-02T15:04:05-07:00" }}",
+                "dateModified": "{{ .Lastmod.Format "2006-01-02T15:04:05-07:00" }}",
                 "publisher": {
                     "@type": "Organization",
-                    "url": "https://vectronic.io",
+                    "url": "https://vectronic.io/",
                     "name": "vectronic",
                     "logo": {
                         "@type": "ImageObject",
-                        "name": "vectronic",
-                        "width": "229",
-                        "height": "60",
                         "url": "https://vectronic.io/assets/img/logo.png"
                     }
                 },
                 "mainEntityOfPage": {
                     "@type": "WebPage",
-                    "@id": "{{ .Permalink }}"
+                    "@id": "{{ $canonical }}"
                 },
-                "image": [
-                        {{ range first 1 ( .Resources.ByType "image" ) }}
-                            "{{ .Permalink }}"
-                        {{ end }}
-                        {{ if gt (len ( .Resources.ByType "image" )) 1 }}
-                            {{ range after 1 ( .Resources.ByType "image" ) }}
-                                ,"{{ .Permalink }}"
-                            {{ end }}
-                        {{ end }}
-                ]
+                "keywords": {{ .Params.tags | default slice }},
+                "image": {{ $images }}
             }
         </script>
     {{ end }}
 
     <script type="application/ld+json">
         {
-            "@context": "http://schema.org",
+            "@context": "https://schema.org",
             "@type": "Organization",
-            "url": "https://vectronic.io",
+            "url": "https://vectronic.io/",
             "logo": "https://vectronic.io/assets/img/logo.png",
             "name": "vectronic"
         }
     </script>
     <script type="application/ld+json">
         {
-            "@context": "http://schema.org",
+            "@context": "https://schema.org",
             "@type": "Person",
             "name": "vectronic",
-            "url": "https://vectronic.io",
+            "url": "https://vectronic.io/",
             "sameAs": [
                 "https://github.com/vectronic",
                 "https://flickr.com/vectronic",
@@ -184,7 +188,7 @@
                 },
                 content: {
                     dismiss: 'OK',
-                    href: '/privacy-policy',
+                    href: '/privacy-policy/',
                     target: '_self'
                 },
                 "dismissOnTimeout": 10000,

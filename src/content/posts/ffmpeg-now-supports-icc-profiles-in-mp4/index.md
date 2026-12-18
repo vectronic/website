@@ -1,6 +1,7 @@
 ---
 title: FFmpeg now supports ICC Profiles in MP4 
 date: 2020-03-16
+canonical: "https://hoot.works/news/ffmpeg-now-supports-icc-profiles-in-mp4/"
 tags: 
 - ffmpeg
 - media

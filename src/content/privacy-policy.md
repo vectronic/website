@@ -1,6 +1,7 @@
 ---
 title: "Privacy Policy"
 layout: "default"
+description: "How vectronic.io collects, uses and protects personal information."
 ---
 *Last Modification: 24 September 2018*
 

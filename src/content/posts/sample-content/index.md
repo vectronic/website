@@ -1,6 +1,9 @@
 ---
 title: Sample Content
 date: 2018-09-24
+robots: "noindex"
+sitemap:
+  disable: true
 
 ---
 Here is an image:
