@@ -15,11 +15,11 @@
                     {{ range $name, $pages := $taxonomy }}
                         <li class="nav-item pr-2">
                             <a class="nav-link
-                                {{ if eq (urlize $title) $name }}
+                                {{ if eq $currentNode.RelPermalink (printf "/%s/%s/" $taxonomyName ($name | urlize)) }}
                                     {{ $store.Set "filter" $name}}
                                     active
                                 {{ end }}
-                                " href="/{{ $taxonomyName }}/{{ $name | urlize }}">{{ humanize $name }}</a>
+                                " href="/{{ $taxonomyName }}/{{ $name | urlize }}/">{{ humanize $name }}</a>
                         </li>
                     {{ end }}
                 </ul>

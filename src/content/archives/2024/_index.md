@@ -1,4 +1,4 @@
 ---
-title: "Archives"
+title: "Archives 2024"
 type: "archive"
 ---

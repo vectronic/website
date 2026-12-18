@@ -1,6 +1,7 @@
 ---
 title: Timecodes in Excel without Macros
 date: 2019-06-17
+canonical: "https://hoot.works/news/timecodes-in-excel-without-macros/"
 tags: 
 - excel
 - media
